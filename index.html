@@ -3,31 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Joe Prathap P J - Booting...</title>
+    <title>Joe Prathap P J - System Online</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&display=swap');
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
+
         :root {
             --primary-green: #00ff88;
-            --secondary-green: #00cc6a;
-            --dark-bg: #111113; /* Base for Neumorphism */
-            --terminal-bg: #1a1a1a;
+            --accent-red: #ff5555;
+            --dark-bg: #111113;
             --text-color: #e0e0e0;
             --dim-text: #888;
             --accent-blue: #64ffda;
-            --accent-red: #ff5555;
-            
-            /* Neumorphic Shadow Colors */
             --shadow-dark: #0c0c0e;
             --shadow-light: #161618;
         }
-        
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
         body {
             font-family: 'JetBrains Mono', monospace;
             background: var(--dark-bg);
@@ -36,335 +28,154 @@
             line-height: 1.6;
         }
 
-        body.loading {
-            overflow: hidden;
-        }
+        body.loading,
+        body.nav-active { overflow: hidden; }
 
-        /* --- Initial Boot Sequence (Preloader) --- */
+        /* --- Preloader --- */
         #preloader {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: var(--dark-bg);
-            z-index: 9999;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--primary-green);
-            font-size: 1.1rem;
-            transition: opacity 1s ease-in-out;
-            opacity: 1;
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--dark-bg); z-index: 9999; display: flex;
+            align-items: center; justify-content: center;
+            font-size: 1.1rem; transition: opacity 0.75s ease-in-out; opacity: 1;
+            color: var(--accent-red);
         }
-        #preloader-content {
-            white-space: pre-wrap; /* Respect newlines */
-            max-width: 600px;
-        }
-        #preloader.hidden {
-            opacity: 0;
-            pointer-events: none;
-        }
-
-        /* --- Animations & Effects --- */
-
-        /* Glitch Effect for Hero Text */
-        .glitch-container {
-            position: relative;
-            text-shadow: 0 0 5px var(--primary-green);
-        }
-        .glitch-text {
-            color: var(--primary-green);
-        }
-        .glitch-text::before,
-        .glitch-text::after {
-            content: attr(data-text);
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: var(--dark-bg);
-            overflow: hidden;
-        }
-        .glitch-text::before {
-            left: 2px;
-            text-shadow: -1px 0 var(--accent-red);
-            animation: glitch-anim-1 2.5s infinite linear reverse;
-        }
-        .glitch-text::after {
-            left: -2px;
-            text-shadow: -1px 0 var(--accent-blue);
-            animation: glitch-anim-2 2s infinite linear reverse;
-        }
-        @keyframes glitch-anim-1 {
-            0%, 12%, 18%, 22%, 100% { clip-path: inset(0 0 0 0); }
-            14% { clip-path: inset(40% 0 61% 0); }
-            16% { clip-path: inset(70% 0 1% 0); }
-            20% { clip-path: inset(45% 0 45% 0); }
-        }
-        @keyframes glitch-anim-2 {
-            0%, 12%, 18%, 22%, 100% { clip-path: inset(0 0 0 0); }
-            14% { clip-path: inset(20% 0 81% 0); }
-            16% { clip-path: inset(90% 0 10% 0); }
-            20% { clip-path: inset(15% 0 75% 0); }
-        }
-
-        /* General Fade-in */
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* --- Core Layout --- */
-
-        .matrix-bg {
-            position: fixed;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            z-index: -1;
-            opacity: 0.1; /* More visible matrix */
-        }
+        #preloader.access-granted { color: var(--primary-green); transition: color 0.5s ease; }
+        #preloader-content { white-space: pre-wrap; max-width: 600px; padding: 1.5rem; }
+        #preloader.hidden { opacity: 0; pointer-events: none; }
         
+        /* --- Glitch Effect --- */
+        .glitch-text { position: relative; color: var(--primary-green); text-shadow: 0 0 5px var(--primary-green); }
+        .glitch-text::before, .glitch-text::after {
+            content: attr(data-text); position: absolute; top: 0; left: 0; width: 100%;
+            height: 100%; background: var(--dark-bg); overflow: hidden; clip-path: inset(0 0 0 0);
+        }
+        .glitch-text::before { left: 2px; text-shadow: -2px 0 var(--accent-red); animation: glitch-anim-1 3s infinite linear reverse; }
+        .glitch-text::after { left: -2px; text-shadow: -2px 0 var(--accent-blue); animation: glitch-anim-2 2.5s infinite linear reverse; }
+        @keyframes glitch-anim-1 { 0%,10%,100% { clip-path: inset(0 0 0 0); } 5% { clip-path: inset(20% 0 70% 0); } 7% { clip-path: inset(80% 0 10% 0); } 9% { clip-path: inset(40% 0 30% 0); } }
+        @keyframes glitch-anim-2 { 0%,12%,100% { clip-path: inset(0 0 0 0); } 6% { clip-path: inset(80% 0 5% 0); } 8% { clip-path: inset(10% 0 85% 0); } 11% { clip-path: inset(60% 0 20% 0); } }
+
+        /* --- Main Layout & Header --- */
+        .main-content { padding-top: 80px; visibility: hidden; }
+        .matrix-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; opacity: 0.05; } /* Subtler background */
         .header {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            background: rgba(17, 17, 19, 0.8); /* Match dark-bg */
-            backdrop-filter: blur(10px);
-            z-index: 1000;
-            padding: 1rem 2rem;
+            position: fixed; top: 0; width: 100%;
+            background: rgba(17, 17, 19, 0.8); backdrop-filter: blur(10px);
+            z-index: 1000; padding: 1rem 2rem;
             border-bottom: 1px solid var(--shadow-light);
+            display: flex; justify-content: center;
         }
-        
-        .nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-        
-        .logo {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--primary-green);
-            text-decoration: none;
-        }
-        
-        .nav-links {
-            display: flex; list-style: none; gap: 2rem;
-        }
-        
-        .nav-links a {
-            color: var(--text-color);
-            text-decoration: none;
-            transition: color 0.3s ease;
-            position: relative;
-        }
+        .nav { width: 100%; max-width: 1200px; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: 700; color: var(--primary-green); text-decoration: none; min-width: 160px; }
+        .nav-links { display: flex; list-style: none; gap: 2rem; }
+        .nav-links a { color: var(--text-color); text-decoration: none; transition: color 0.3s ease; }
         .nav-links a:hover { color: var(--primary-green); }
-        
-        .main-content {
-            padding-top: 80px;
-            visibility: hidden; /* Hidden until preloader is done */
-        }
-        
-        .section {
-            padding: 5rem 2rem;
-            max-width: 1100px;
-            margin: 0 auto;
-        }
-        
-        .section-title {
-            font-size: 2.5rem;
-            color: var(--primary-green);
-            margin-bottom: 3rem;
-            text-align: center;
-            font-weight: 500;
-        }
-        
-        /* Hero Section */
-        .hero {
-            min-height: calc(100vh - 80px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-        }
-        
-        .hero h1 {
-            font-size: clamp(2.5rem, 8vw, 4.5rem);
-            font-weight: 700;
-            text-transform: uppercase;
-            margin-bottom: 1rem;
-        }
-        
-        .hero .subtitle {
-            font-size: 1.5rem;
-            color: var(--accent-blue);
-            margin-bottom: 2rem;
-            min-height: 1.5em; /* Reserve space for reveal */
-        }
-        
-        .hero-description {
-            font-size: 1.1rem;
-            color: var(--dim-text);
-            max-width: 600px;
-            margin: 0 auto 3rem auto;
-            opacity: 0;
-            animation: fadeInUp 1s ease 1s forwards;
-        }
-        
-        .cta-button {
-            background: var(--primary-green);
-            color: var(--dark-bg);
-            padding: 1rem 2rem;
-            border: none;
-            border-radius: 50px; /* Softer radius */
-            font-family: inherit;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            text-decoration: none;
-            display: inline-block;
-            opacity: 0;
-            animation: fadeInUp 1s ease 1.5s forwards;
-            box-shadow: 0 0 15px rgba(0, 255, 136, 0.3);
-        }
-        
-        .cta-button:hover {
-            transform: translateY(-3px) scale(1.05);
-            box-shadow: 0 0 25px rgba(0, 255, 136, 0.5);
-        }
-        
-        /* --- Neumorphic Card Styling --- */
-        .neumorphic-card, .skill-category, .contact-item {
-            background: var(--dark-bg);
-            border-radius: 20px;
-            padding: 2rem;
-            transition: all 0.3s ease-out;
-            box-shadow: 5px 5px 12px var(--shadow-dark), -5px -5px 12px var(--shadow-light);
-        }
-        .neumorphic-card:hover, .skill-category:hover, .contact-item:hover {
-            transform: translateY(-5px);
-            box-shadow: 8px 8px 15px var(--shadow-dark), -8px -8px 15px var(--shadow-light);
-        }
-        
-        .experience-grid, .skills-grid, .contact-grid {
-            display: grid;
-            gap: 2.5rem;
-        }
-        .skills-grid { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
-        .contact-grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
-        
-        .job-title {
-            font-size: 1.5rem; color: var(--primary-green); margin-bottom: 0.5rem;
-        }
-        .company {
-            font-size: 1.1rem; color: var(--accent-blue); margin-bottom: 0.5rem;
-        }
-        .duration {
-            color: var(--dim-text); margin-bottom: 1rem;
-        }
-        .achievements {
-            list-style: none; padding-left: 0;
-        }
-        .achievements li {
-            margin-bottom: 0.5rem; padding-left: 1.5rem; position: relative;
-        }
-        .achievements li::before {
-            content: '>';
-            position: absolute; left: 0;
-            color: var(--primary-green);
-            animation: pulse 1.5s infinite;
-        }
-        @keyframes pulse { 50% { color: var(--accent-blue); } }
-        
-        .skill-category h3 { color: var(--accent-blue); margin-bottom: 1rem; }
-        .skill-tags { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-        .skill-tag {
-            background: var(--dark-bg);
-            color: var(--dim-text);
-            padding: 0.5rem 1rem;
-            border-radius: 10px;
-            font-size: 0.9rem;
-            box-shadow: inset 2px 2px 4px var(--shadow-dark), inset -2px -2px 4px var(--shadow-light);
-            transition: color 0.3s;
-        }
-        .skill-tag:hover { color: var(--primary-green); }
-        
-        .contact-item { text-align: center; }
-        .contact-icon { font-size: 2rem; color: var(--primary-green); margin-bottom: 1rem; }
-        .contact-item a { color: var(--text-color); text-decoration: none; transition: color 0.3s; }
-        .contact-item:hover a { color: var(--primary-green); }
+        .section { padding: 5rem 2rem; max-width: 1100px; margin: 0 auto; }
+        .section-title { font-size: 2.5rem; color: var(--primary-green); margin-bottom: 3rem; text-align: center; min-height: 1.5em; }
 
-        /* --- Terminal --- */
-        .terminal-window {
-            border-radius: 15px;
-            box-shadow: 10px 10px 25px var(--shadow-dark), -10px -10px 25px var(--shadow-light);
-            overflow: hidden;
+        /* --- Hero Section (Styled like image) --- */
+        .hero { min-height: calc(100vh - 80px); display: flex; align-items: center; justify-content: center; text-align: center; }
+        .hero-content { max-width: 800px; }
+        .glitch-text-container { min-height: 1.2em; /* Reserve space for reveal */ }
+        .glitch-text { font-size: clamp(2.5rem, 8vw, 4.5rem); font-weight: 700; text-transform: uppercase; margin-bottom: 1.5rem;  }
+        .subtitle { font-size: 1.5rem; color: var(--accent-blue); margin-bottom: 2rem; min-height: 1.5em; }
+        .hero-description { font-size: 1.1rem; color: var(--dim-text); max-width: 600px; margin: 0 auto 3rem auto; }
+        .cta-button {
+            background: var(--primary-green); color: var(--dark-bg); padding: 1rem 2.5rem;
+            border: none; border-radius: 50px; font-family: inherit; font-weight: 700;
+            cursor: pointer; text-decoration: none; display: inline-block;
+            transition: all 0.3s ease;
         }
-        .terminal-header { background: #1f1f21; padding: 0.75rem 1rem; display: flex; align-items: center; gap: 0.5rem; }
+        .cta-button:hover { transform: scale(1.05); box-shadow: 0 0 25px rgba(0, 255, 136, 0.5); }
+        
+        /* --- Neumorphic Cards & Content Blocks --- */
+        .neumorphic-card, .terminal-window {
+            background: var(--dark-bg); border-radius: 20px; padding: 2rem;
+            transition: all 0.3s ease-out; box-shadow: 5px 5px 12px var(--shadow-dark), -5px -5px 12px var(--shadow-light);
+        }
+        .neumorphic-card:hover { transform: translateY(-5px); box-shadow: 8px 8px 15px var(--shadow-dark), -8px -8px 15px var(--shadow-light); }
+        .experience-grid, .skills-grid, .contact-grid, .projects-grid { display: grid; gap: 2.5rem; }
+        .skills-grid, .projects-grid { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+        .contact-grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+        .job-title { font-size: 1.5rem; color: var(--primary-green); margin-bottom: 0.5rem; }
+        .company { font-size: 1.1rem; color: var(--accent-blue); }
+        .achievements { list-style: none; padding-left: 0; margin-top: 1rem; }
+        .achievements li { margin-bottom: 0.5rem; padding-left: 1.5rem; position: relative; }
+        .achievements li::before { content: '>'; position: absolute; left: 0; color: var(--primary-green); }
+        .contact-item { text-align: center; padding: 1.5rem; }
+        .contact-icon { font-size: 2rem; color: var(--primary-green); margin-bottom: 1rem; }
+        .contact-item a { color: var(--text-color); text-decoration: none; word-break: break-all; }
+        
+        /* --- Terminal Styles (Fixed) --- */
+        .terminal-header { background: #1f1f21; padding: 0.75rem 1rem; display: flex; align-items: center; gap: 0.5rem; margin: -2rem -2rem 1.5rem -2rem; border-top-left-radius: 20px; border-top-right-radius: 20px; }
         .terminal-button { width: 12px; height: 12px; border-radius: 50%; }
         .terminal-button.close { background: #ff5f56; }
         .terminal-button.minimize { background: #ffbd2e; }
         .terminal-button.maximize { background: #27ca3f; }
         .terminal-title { margin-left: auto; color: var(--dim-text); }
-        .terminal-body { padding: 1.5rem; min-height: 400px; font-size: 0.95rem; }
-        .terminal-output { white-space: pre-wrap; }
+        .terminal-body { min-height: 250px; font-size: 0.95rem; }
+        .terminal-output { white-space: pre-wrap; word-break: break-all; }
         .prompt { color: var(--primary-green); }
         .command { color: var(--accent-blue); }
-        .terminal-input-line { display: flex; align-items: center; }
-        #terminal-cmd {
-            background: transparent; border: none; color: var(--text-color);
-            font-family: inherit; font-size: inherit; outline: none; flex: 1;
-        }
-        .cursor {
-            display: inline-block; width: 10px; height: 1.5em; background: var(--primary-green);
-            animation: blink 1s step-end infinite;
-        }
+        .terminal-input-line { display: flex; align-items: center; gap: 0.5rem; }
+        #terminal-cmd { background: transparent; border: none; color: var(--text-color); font-family: inherit; font-size: inherit; outline: none; flex: 1; }
+        .cursor { height: 1.5em; background: var(--primary-green); animation: blink 1s step-end infinite; }
         @keyframes blink { 50% { opacity: 0; } }
 
-        /* Footer */
-        .footer {
-            text-align: center;
-            padding: 2rem;
-            margin-top: 3rem;
-            border-top: 1px solid var(--shadow-light);
-            color: var(--dim-text);
+        /* --- Hamburger Menu & Mobile Styles --- */
+        .hamburger { display: none; }
+        @media (max-width: 768px) {
+            .section { padding: 4rem 1.5rem; }
+            .glitch-text { font-size: 2.2rem; letter-spacing: 0.1em; }
+            .subtitle { font-size: 1.1rem; }
+            .job-title { font-size: 1.25rem; }
+            .hamburger {
+                display: block; position: relative; z-index: 1001; width: 30px; height: 25px;
+                background: none; border: none; cursor: pointer;
+            }
+            .hamburger span { display: block; width: 100%; height: 3px; background: var(--text-color); border-radius: 3px; position: absolute; transition: all 0.3s; }
+            .hamburger span:nth-child(1) { top: 0; }
+            .hamburger span:nth-child(2) { top: 11px; }
+            .hamburger span:nth-child(3) { bottom: 0; }
+            .nav-links {
+                position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+                background: rgba(17, 17, 19, 0.98); backdrop-filter: blur(10px);
+                flex-direction: column; align-items: center; justify-content: center;
+                gap: 3rem; transform: translateX(100%); transition: transform 0.4s ease-in-out;
+            }
+            .nav-links a { font-size: 1.5rem; }
+            body.nav-active .nav-links { transform: translateX(0); }
+            body.nav-active .hamburger span:nth-child(1) { transform: translateY(11px) rotate(45deg); }
+            body.nav-active .hamburger span:nth-child(2) { opacity: 0; }
+            body.nav-active .hamburger span:nth-child(3) { transform: translateY(-11px) rotate(-45deg); }
         }
     </style>
 </head>
 <body class="loading">
-    <div id="preloader">
-        <div id="preloader-content"></div>
-    </div>
+    <div id="preloader"><div id="preloader-content"></div></div>
     <canvas class="matrix-bg" id="matrix"></canvas>
 
     <header class="header">
         <nav class="nav">
-            <a href="#" class="logo">&gt; joe_prathap</a>
-            <ul class="nav-links">
-                <li><a href="#home">./home</a></li>
-                <li><a href="#experience">./experience</a></li>
-                <li><a href="#projects">./projects</a></li>
-                <li><a href="#skills">./skills</a></li>
-                <li><a href="#contact">./contact</a></li>
-            </ul>
+            <a href="#" class="logo" data-reveal>&gt; joe_prathap</a>
+            <div class="nav-links">
+                <a href="#home">./home</a>
+                <a href="#experience">./experience</a>
+                <a href="#projects">./projects</a>
+                <a href="#skills">./skills</a>
+                <a href="#contact">./contact</a>
+            </div>
+            <button class="hamburger" aria-label="Toggle Menu"><span></span><span></span><span></span></button>
         </nav>
     </header>
 
     <main class="main-content">
         <section id="home" class="hero">
             <div class="hero-content">
-                <div class="glitch-container">
-                    <h1 class="glitch-text" data-text="Joe Prathap P J">Joe Prathap P J</h1>
+                <div class="glitch-text-container">
+                    <h1 class="glitch-text" data-text="Joe Prathap P J"></h1>
                 </div>
                 <p class="subtitle"></p>
-                <p class="hero-description">
-                    Full Stack Developer crafting scalable, high-performance SaaS applications.
-                    Engineering the future of the web, one line of code at a time.
-                </p>
+                <p class="hero-description">Full Stack Developer crafting scalable, high-performance SaaS applications.</p>
                 <a href="#experience" class="cta-button">Explore My Work</a>
             </div>
         </section>
@@ -372,310 +183,203 @@
         <section id="experience" class="section">
             <h2 class="section-title" data-reveal>Experience.log</h2>
             <div class="experience-grid">
-                <div class="neumorphic-card">
-                    <h3 class="job-title">Associate Developer</h3>
-                    <div class="company">Sudobot</div>
-                    <div class="duration">July 2025 - Present • Coimbatore</div>
-                    <ul class="achievements">
-                        <li>Engineered a modular UI framework, accelerating feature rollout by 35%.</li>
-                        <li>Optimized high-load components, improving runtime performance by 45%.</li>
-                        <li>Led cross-team initiatives to reduce technical debt by 20%.</li>
-                    </ul>
-                </div>
-                <div class="neumorphic-card">
-                    <h3 class="job-title">Associate Developer - Intern</h3>
-                    <div class="company">Sudobot</div>
-                    <div class="duration">Sep 2024 - Jun 2025 • Coimbatore</div>
-                    <ul class="achievements">
-                        <li>Developed reusable UI components, cutting frontend rework by 30%.</li>
-                        <li>Implemented a runtime-driven interface system, enhancing delivery speed by 40%.</li>
-                        <li>Automated integration tasks, saving over 10 hours of manual work per week.</li>
-                    </ul>
-                </div>
-                <div class="neumorphic-card">
-                     <h3 class="job-title">Gen AI & Full Stack Developer</h3>
-                    <div class="company">Lamarr</div>
-                    <div class="duration">Jul 2024 - Aug 2024 • Remote</div>
-                    <ul class="achievements">
-                        <li>Integrated secure OAuth 2.0 for major email platforms.</li>
-                        <li>Architected an AI summarization engine, reducing email triage time by 40%.</li>
-                    </ul>
-                </div>
+                <div class="neumorphic-card"><h3 class="job-title">Associate Developer</h3><div class="company">Sudobot</div><ul class="achievements"><li>Engineered a modular UI framework, accelerating feature rollout by 35%.</li><li>Optimized high-load components, improving runtime performance by 45%.</li></ul></div>
+                <div class="neumorphic-card"><h3 class="job-title">Associate Developer - Intern</h3><div class="company">Sudobot</div><ul class="achievements"><li>Developed reusable UI components, cutting frontend rework by 30%.</li><li>Implemented a runtime-driven interface system, enhancing delivery speed by 40%.</li></ul></div>
             </div>
         </section>
+
         <section id="projects" class="section">
             <h2 class="section-title" data-reveal>Projects/</h2>
-            <div class="experience-grid">
-                <div class="neumorphic-card">
-                    <h3 class="job-title">CBRN VR Training Simulation</h3>
-                    <div class="company">UE5 & VR | Academic Project</div>
-                    <ul class="achievements">
-                        <li>Immersive disaster management scenarios for CBRN agents.</li>
-                        <li>Simulates real-time chemical dispersion and radiological threats.</li>
-                    </ul>
-                </div>
-                <div class="neumorphic-card">
-                    <h3 class="job-title">Treat Tracker Platform</h3>
-                    <div class="company">Next.js & Firebase | Web App</div>
-                    <ul class="achievements">
-                        <li>Full-stack responsive system for student treat planning and budgeting.</li>
-                        <li>Features real-time collaboration and order tracking.</li>
-                    </ul>
-                </div>
+            <div class="projects-grid">
+                <div class="neumorphic-card"><h3 class="job-title">CBRN VR Training Simulation</h3><div class="company">UE5 & VR | Academic Project</div><ul class="achievements"><li>Immersive disaster management scenarios for CBRN agents.</li><li>Simulates real-time chemical dispersion and radiological threats.</li></ul></div>
+                <div class="neumorphic-card"><h3 class="job-title">Treat Tracker Platform</h3><div class="company">Next.js & Firebase | Web App</div><ul class="achievements"><li>Full-stack responsive system for student treat planning and budgeting.</li><li>Features real-time collaboration and order tracking.</li></ul></div>
             </div>
         </section>
+
         <section id="skills" class="section">
             <h2 class="section-title" data-reveal>Skills_Matrix</h2>
             <div class="skills-grid">
-                <div class="skill-category">
-                    <h3>Frontend</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">React</span> <span class="skill-tag">Next.js</span> <span class="skill-tag">JavaScript (ES6+)</span> <span class="skill-tag">CSS3</span> <span class="skill-tag">HTML5</span> <span class="skill-tag">Animation</span>
-                    </div>
-                </div>
-                <div class="skill-category">
-                    <h3>Backend</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Node.js</span> <span class="skill-tag">Python</span> <span class="skill-tag">C++</span> <span class="skill-tag">ASP.NET</span> <span class="skill-tag">MongoDB</span> <span class="skill-tag">REST APIs</span>
-                    </div>
-                </div>
-                <div class="skill-category">
-                    <h3>Tools & Tech</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Firebase</span> <span class="skill-tag">Git</span> <span class="skill-tag">VR/AR</span> <span class="skill-tag">Deep Learning</span> <span class="skill-tag">Docker</span> <span class="skill-tag">MERN</span>
-                    </div>
-                </div>
+                <div class="neumorphic-card"><h3 class="job-title">Frontend</h3><ul class="achievements"><li>React, Next.js, JavaScript</li><li>CSS, HTML, Animation</li></ul></div>
+                <div class="neumorphic-card"><h3 class="job-title">Backend</h3><ul class="achievements"><li>Node.js, Python, C++</li><li>ASP.NET, MongoDB, REST APIs</li></ul></div>
+                <div class="neumorphic-card"><h3 class="job-title">Tools & Tech</h3><ul class="achievements"><li>Firebase, Git, VR/AR</li><li>Deep Learning, Docker, MERN</li></ul></div>
             </div>
         </section>
-        <section class="section">
-             <h2 class="section-title" data-reveal>Terminal_Access</h2>
-             <div class="terminal-window">
-                <div class="terminal-header">
-                    <div class="terminal-button close"></div>
-                    <div class="terminal-button minimize"></div>
-                    <div class="terminal-button maximize"></div>
-                    <div class="terminal-title">user@joe-prathap-portfolio</div>
-                </div>
+        
+        <section id="terminal" class="section">
+            <h2 class="section-title" data-reveal>Terminal_Access</h2>
+            <div class="terminal-window">
+                <div class="terminal-header"><div class="terminal-button close"></div><div class="terminal-button minimize"></div><div class="terminal-button maximize"></div><div class="terminal-title">user@joe-prathap-portfolio</div></div>
                 <div class="terminal-body">
                     <div id="terminal-output" class="terminal-output"></div>
                     <div class="terminal-input-line">
                         <span class="prompt">guest:~$ </span>
-                        <input type="text" id="terminal-cmd" autofocus autocomplete="off" spellcheck="false">
-                        <span class="cursor"></span>
+                        <input type="text" id="terminal-cmd" autocomplete="off" spellcheck="false">
+                        <div class="cursor"></div>
                     </div>
                 </div>
             </div>
         </section>
+
         <section id="contact" class="section">
             <h2 class="section-title" data-reveal>Establish_Contact</h2>
             <div class="contact-grid">
-                <div class="contact-item">
-                    <div class="contact-icon">📧</div>
-                    <a href="mailto:joeprathapp@gmail.com">joeprathapp@gmail.com</a>
-                </div>
-                <div class="contact-item">
-                    <div class="contact-icon">🔗</div>
-                    <a href="https://github.com/prathap03" target="_blank">github.com/prathap03</a>
-                </div>
-                <div class="contact-item">
-                     <div class="contact-icon">📱</div>
-                    <a href="tel:+917904903859">+91 7904903859</a>
-                </div>
+                <div class="neumorphic-card contact-item"><div class="contact-icon">📧</div><a href="mailto:joeprathapp@gmail.com">joeprathapp@gmail.com</a></div>
+                <div class="neumorphic-card contact-item"><div class="contact-icon">🔗</div><a href="https://github.com/prathap63" target="_blank">github.com/prathap63</a></div>
+                <div class="neumorphic-card contact-item"><div class="contact-icon">📱</div><a href="tel:+917904903859">+91 7904903859</a></div>
             </div>
         </section>
     </main>
 
-    <footer class="footer">
-        <p>&copy; 2025 Joe Prathap P J. All systems operational.</p>
-    </footer>
+    <footer class="footer"><p>&copy; 2025 Joe Prathap P J. All systems operational.</p></footer>
 
     <script>
     document.addEventListener('DOMContentLoaded', () => {
-
         // --- Master Orchestrator ---
         async function init() {
             await runBootSequence();
             startPageAnimations();
+            setupInteractiveElements();
         }
 
-        // --- Initial Boot Sequence ---
+        // --- Preloader Logic ---
         const preloader = document.getElementById('preloader');
         const preloaderContent = document.getElementById('preloader-content');
-        const mainContent = document.querySelector('.main-content');
-        
-        const bootMessages = [
-            { text: '[SYS] Initializing boot sequence...', delay: 100 },
-            { text: '\n[NET] Pinging server... Host responsive.', delay: 200 },
-            { text: '\n[AUTH] Bypassing primary firewall...', delay: 300 },
-            { text: ' Done.', delay: 150 },
-            { text: '\n[AUTH] Encrypting connection...', delay: 100 },
-            { text: ' SECURE.', delay: 250 },
-            { text: '\n[KERNEL] Loading portfolio modules... [OK]', delay: 200 },
-            { text: '\n[UI] Rendering graphical interface...', delay: 150 },
-            { text: '\n\nACCESS GRANTED', delay: 500 }
-        ];
-
         async function runBootSequence() {
-            for (const msg of bootMessages) {
-                await typeText(preloaderContent, msg.text, msg.delay);
-            }
-            return new Promise(resolve => {
-                setTimeout(() => {
-                    preloader.classList.add('hidden');
-                    document.body.classList.remove('loading');
-                    mainContent.style.visibility = 'visible';
-                    mainContent.style.animation = 'fadeInUp 1s ease-out';
-                    resolve();
-                }, 800);
-            });
+            const bootMessages = [
+                { text: '[SYS] Booting kernel...', delay: 50 }, { text: '\n[NET] Establishing secure uplink...', delay: 150 },
+                { text: '\n[AUTH] Bypassing primary firewall...', delay: 200 }, { text: ' Done.', delay: 100 },
+                { text: '\n[UI] Rendering graphical interface...', delay: 100 },
+            ];
+            for (const msg of bootMessages) await typeText(preloaderContent, msg.text, msg.delay);
+            await scrambleText(preloaderContent, '\n\nACCESS GRANTED', 300);
+            preloader.classList.add('access-granted');
+            return new Promise(resolve => setTimeout(() => {
+                preloader.classList.add('hidden');
+                document.body.classList.remove('loading');
+                mainContent.style.visibility = 'visible';
+                mainContent.style.animation = 'fadeInUp 1s ease-out';
+                resolve();
+            }, 500));
         }
+        function typeText(element, text, initialDelay) { return new Promise(r=>setTimeout(()=>{let i=0;const n=setInterval(()=>{i<text.length?(element.innerHTML+=text[i],i++):(clearInterval(n),r())},20)},initialDelay))}
+        function scrambleText(element, final_text, initialDelay) { return new Promise(r=>setTimeout(()=>{let i=0;const n="▓█▒░*#&@$%";const l=element.innerHTML;const t=setInterval(()=>{let e="";for(let s=0;s<final_text.length;s++)e+=s<=i?final_text[s]:n[Math.floor(Math.random()*n.length)];element.innerHTML=l+e,i++,i>final_text.length&&(clearInterval(t),element.innerHTML=l+final_text,r())},50)},initialDelay))}
         
-        function typeText(element, text, initialDelay) {
-            return new Promise(resolve => {
-                setTimeout(() => {
-                    let i = 0;
-                    const interval = setInterval(() => {
-                        if (i < text.length) {
-                            element.innerHTML += text[i];
-                            i++;
-                        } else {
-                            clearInterval(interval);
-                            resolve();
-                        }
-                    }, 25);
-                }, initialDelay);
-            });
-        }
-
-        // --- Page Animations (Run after boot) ---
+        // --- Page Animations ---
+        const mainContent = document.querySelector('.main-content');
         function startPageAnimations() {
-            // Matrix Background
             const canvas = document.getElementById('matrix');
-            const ctx = canvas.getContext('2d');
-            let animationFrameId;
-
-            function resizeCanvas() {
-                canvas.width = window.innerWidth;
-                canvas.height = window.innerHeight;
+            if(canvas) {
+                const ctx = canvas.getContext('2d');
+                const resizeCanvas = () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; };
+                resizeCanvas(); window.addEventListener('resize', resizeCanvas);
+                const chars = "ஜோபிரதாப்JOEPRATHAPジョープラタップ10|/\\+*<>-";
+                const fontSize = 14, columns = Math.floor(canvas.width/fontSize), drops = Array(columns).fill(1);
+                (function animateMatrix() {
+                    ctx.fillStyle='rgba(17,17,19,0.02)'; ctx.fillRect(0,0,canvas.width,canvas.height); // Slower fade
+                    ctx.fillStyle=`hsl(${150+Math.sin(Date.now()/5000)*20},100%,55%)`; ctx.font=`${fontSize}px 'JetBrains Mono'`;
+                    for(let i=0;i<drops.length;i++){const text=chars[Math.floor(Math.random()*chars.length)];ctx.fillText(text,i*fontSize,drops[i]*fontSize);if(drops[i]*fontSize>canvas.height&&Math.random()>0.985)drops[i]=0;drops[i]++;} // Slower rain
+                    requestAnimationFrame(animateMatrix);
+                })();
             }
-            resizeCanvas();
-            window.addEventListener('resize', resizeCanvas);
 
-            const katakana = "アァカサタナハマヤャラワガザダバパイィキシチニヒミリヰギジヂビピウゥクスツヌフムユュルグズブプエェケセテネヘメレヱゲゼデベペオォコソトノホモヨョロヲゴゾドボポヴッン";
-            const latin = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-            const nums = "0123456789";
-            const chars = katakana + latin + nums;
-            const fontSize = 14;
-            const columns = Math.floor(canvas.width / fontSize);
-            const drops = Array(columns).fill(1);
-
-            function drawMatrix() {
-                ctx.fillStyle = 'rgba(17, 17, 19, 0.04)';
-                ctx.fillRect(0, 0, canvas.width, canvas.height);
-                const mainColor = `hsl(${150 + Math.sin(Date.now() / 5000) * 20}, 100%, 55%)`;
-                ctx.fillStyle = mainColor;
-                ctx.font = `${fontSize}px 'JetBrains Mono'`;
-                for (let i = 0; i < drops.length; i++) {
-                    const text = chars[Math.floor(Math.random() * chars.length)];
-                    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
-                    if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
-                    drops[i]++;
-                }
-            }
-            (function animateMatrix() {
-                drawMatrix();
-                animationFrameId = requestAnimationFrame(animateMatrix);
-            })();
-
-            // Animated Text Reveals
-            class TextReveal {
-                constructor(el) {
-                    this.el = el;
-                    this.chars = '█▓▒░<>/?!@#$%^&*()';
-                    this.originalText = el.textContent || el.dataset.text;
-                    this.el.textContent = '';
-                }
-                reveal() {
-                    let i = 0;
-                    const interval = setInterval(() => {
-                        if (i < this.originalText.length) {
-                            let revealedText = this.originalText.substring(0, i + 1);
-                            this.el.textContent = revealedText;
-                            i++;
-                        } else {
-                            this.el.textContent = this.originalText;
-                            clearInterval(interval);
+            // --- Enhanced Text Scramble-Reveal Class ---
+            class TextScrambleReveal {
+                constructor(el) { this.el = el; this.originalText = el.dataset.text || el.textContent; this.chars = '!<>-_\\/[]{}—=+*^?#'; this.frame = 0; }
+                reveal() { return new Promise(resolve => {
+                    let frame = 0; const update = () => {
+                        let output = ''; let complete = 0;
+                        for (let i = 0; i < this.originalText.length; i++) {
+                            const timeOffset = i * 4;
+                            if (frame >= timeOffset) {
+                                const charFrame = frame - timeOffset;
+                                if(charFrame < 20) { output += this.chars[Math.floor(Math.random() * this.chars.length)]; } 
+                                else { output += this.originalText[i]; complete++; }
+                            }
                         }
-                    }, 80);
-                }
+                        this.el.textContent = output;
+                        if (complete === this.originalText.length) { this.el.textContent = this.originalText; resolve(); } 
+                        else { frame++; requestAnimationFrame(update); }
+                    };
+                    requestAnimationFrame(update);
+                });}
             }
+
+            // --- Triggering Animations ---
+            const mainTitle = document.querySelector('.glitch-text');
+            const subTitle = document.querySelector('.subtitle');
+            const logo = document.querySelector('.logo');
             
-            const subtitle = new TextReveal(document.querySelector('.subtitle'));
-            subtitle.originalText = "$ whoami → Full Stack Developer";
-            setTimeout(() => subtitle.reveal(), 500);
+            new TextScrambleReveal(mainTitle).reveal();
+            setTimeout(() => new TextScrambleReveal(subTitle).reveal(), 500);
+            setTimeout(() => new TextScrambleReveal(logo).reveal(), 800);
 
             const revealObserver = new IntersectionObserver((entries, observer) => {
                 entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        const revealer = new TextReveal(entry.target);
-                        revealer.reveal();
-                        observer.unobserve(entry.target);
-                    }
+                    if (entry.isIntersecting) { new TextScrambleReveal(entry.target).reveal(); observer.unobserve(entry.target); }
                 });
             }, { threshold: 0.5 });
             document.querySelectorAll('[data-reveal]').forEach(el => revealObserver.observe(el));
 
-            // Terminal
+            initTerminal();
+        }
+        
+        // --- Terminal Logic (FIXED) ---
+        function initTerminal() {
             const termOutput = document.getElementById('terminal-output');
             const termInput = document.getElementById('terminal-cmd');
-            const welcomeMessage = "Welcome. Type `help` for commands.\n";
+            const welcomeMessage = "Welcome. Type `help` for a list of commands.\n";
             const commands = {
-                'help': 'Commands:\n  `whoami`   - Get user info\n  `experience` - View work history\n  `projects`   - List projects\n  `clear`      - Clear screen',
-                'whoami': 'user: guest\nlevel: curious visitor\nstatus: impressed (probably)',
-                'experience': 'Fetching experience.log...\n > Associate Developer @ Sudobot\n > Associate Developer Intern @ Sudobot\n > Gen AI & Full Stack Developer @ Lamarr',
-                'projects': 'Indexing project dir...\n > CBRN VR Training Sim\n > Treat Tracker Platform',
+                'help': 'Available commands:\n  `whoami`   - Get user info\n  `experience` - View work history\n  `projects`   - List featured projects\n  `contact`    - Display contact info\n  `clear`      - Clear the terminal screen',
+                'whoami': 'user: guest\nstatus: curious visitor\npermissions: read-only',
+                'experience': 'Fetching experience.log...\n\n> Associate Developer @ Sudobot\n> Associate Developer Intern @ Sudobot',
+                'projects': 'Indexing project directory...\n\n> CBRN VR Training Simulation [UE5]\n> Treat Tracker Platform [Next.js]',
+                'contact': 'Contact channels open:\n\n> Email: joeprathapp@gmail.com\n> GitHub: github.com/prathap63\n> Phone: +91 7904903859',
                 'clear': ''
             };
 
-            function typeToTerminal(text, isCommandResponse = false) {
-                 return new Promise(resolve => {
-                    let i = 0;
-                    if(isCommandResponse) termOutput.innerHTML += '\n';
-                    const interval = setInterval(() => {
-                        if (i < text.length) {
-                            termOutput.innerHTML += text[i];
-                            i++;
-                            termOutput.scrollTop = termOutput.scrollHeight;
-                        } else {
-                            clearInterval(interval);
-                            resolve();
-                        }
-                    }, 15);
-                });
+            function appendTerminalLine(html, isCommandResponse = false) {
+                if (isCommandResponse) termOutput.innerHTML += '\n';
+                return typeText(termOutput, html, 0);
             }
 
             termInput.addEventListener('keydown', async (e) => {
                 if (e.key === 'Enter' && termInput.value.trim() !== '') {
-                    const cmd = termInput.value.trim().toLowerCase();
-                    await typeToTerminal(`\n<span class="prompt">guest:~$ </span><span class="command">${cmd}</span>`);
+                    const cmdText = termInput.value.trim();
+                    const cmd = cmdText.toLowerCase();
                     termInput.value = '';
+                    
+                    const promptEl = document.createElement('span');
+                    promptEl.className = 'prompt';
+                    promptEl.textContent = 'guest:~$ ';
+                    const commandEl = document.createElement('span');
+                    commandEl.className = 'command';
+                    commandEl.textContent = cmdText;
+                    
+                    const lineDiv = document.createElement('div');
+                    lineDiv.appendChild(promptEl);
+                    lineDiv.appendChild(commandEl);
+                    termOutput.appendChild(lineDiv);
 
-                    if (cmd === 'clear') {
-                        termOutput.innerHTML = '';
-                    } else if (commands[cmd]) {
-                        await typeToTerminal(commands[cmd], true);
-                    } else {
-                        await typeToTerminal(`command not found: ${cmd}`, true);
-                    }
+                    if (cmd === 'clear') { termOutput.innerHTML = ''; } 
+                    else if (commands[cmd]) { await appendTerminalLine(commands[cmd], true); } 
+                    else { await appendTerminalLine(`command not found: ${cmd}`, true); }
+                    termOutput.scrollTop = termOutput.scrollHeight;
                 }
             });
-            typeToTerminal(welcomeMessage);
+            typeText(termOutput, welcomeMessage, 0);
+        }
+
+        // --- Setup Hamburger Menu ---
+        function setupInteractiveElements() {
+            const hamburger = document.querySelector('.hamburger'), navLinks = document.querySelector('.nav-links');
+            if(hamburger) {
+                hamburger.addEventListener('click', () => document.body.classList.toggle('nav-active'));
+                navLinks.addEventListener('click', (e) => { if(e.target.tagName === 'A') document.body.classList.remove('nav-active'); });
+            }
         }
         
-        // Start the entire process
         init();
     });
     </script>
 </body>
 </html>
-
